@@ -12,6 +12,12 @@ venv2/
 
 # Database
 *.db
+*.sqlite
+*.sqlite3
 
 # Environment
 .env
+
+# Docker
+docker-compose.override.yml
+.docker/
