@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container section scanner-section">
+    <div class="card scanner-card">
+        <h2>QR Code Scanner</h2>
+        <p class="subtitle">Scan your QR code to check in or out.</p>
+        
+        <div id="scanner-alert" class="alert hidden"></div>
+
+        <!-- State 1: Scanning -->
+        <div id="reader-container">
+            <div id="reader"></div>
+        </div>
+
+        <!-- State 2: Capture Photo and Submit -->
+        <div id="action-container" class="hidden">
+            <div class="employee-details-card">
+                <div class="emp-info">
+                    <h3 id="emp-name">Employee Name</h3>
+                    <p id="emp-email">employee@example.com</p>
+                </div>
+                <div class="attendance-status">
+                    <div class="status-item">
+                        <span>Check In:</span>
+                        <strong id="status-checkin">Not yet</strong>
+                    </div>
+                    <div class="status-item">
+                        <span>Check Out:</span>
+                        <strong id="status-checkout">Not yet</strong>
+                    </div>
+                    <div class="status-item">
+                        <span>Status:</span>
+                        <strong id="status-today" class="badge">N/A</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="camera-container mt-4">
+                <h4>Capture Photo</h4>
+                <p class="small-text">Please align your face in the camera before checking in or out.</p>
+                <video id="webcam" autoplay playsinline></video>
+                <canvas id="canvas" class="hidden"></canvas>
+            </div>
+
+            <div class="action-buttons mt-4">
+                <button id="btn-checkin" class="btn btn-success"><i class="fa-solid fa-arrow-right-to-bracket"></i> Check In</button>
+                <button id="btn-checkout" class="btn btn-warning"><i class="fa-solid fa-arrow-right-from-bracket"></i> Check Out</button>
+                <button id="btn-cancel" class="btn btn-danger"><i class="fa-solid fa-xmark"></i> Cancel</button>
+            </div>
+        </div>
+        
+    </div>
+</div>
+{% endblock %}

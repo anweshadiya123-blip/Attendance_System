@@ -1,0 +1,17 @@
+# QR code generated images
+static/uploads/qrcodes/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Virtual environments
+venv/
+venv2/
+
+# Database
+*.db
+
+# Environment
+.env

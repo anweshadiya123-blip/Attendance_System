@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container section">
+    <div class="card form-card">
+        <h2>Employee Registration</h2>
+        <p class="subtitle">Enter details to generate a unique QR code.</p>
+        
+        <div id="signup-alert" class="alert hidden"></div>
+
+        <form id="signup-form">
+            <div class="form-group">
+                <label for="name">Full Name</label>
+                <input type="text" id="name" name="name" required placeholder="John Doe">
+            </div>
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" required placeholder="john@example.com">
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Generate QR Code</button>
+        </form>
+
+        <div id="qr-result" class="hidden text-center mt-4">
+            <h3>Registration Successful!</h3>
+            <p>Save this QR code for your daily attendance.</p>
+            <div class="qr-container">
+                <img id="qr-image" src="" alt="Employee QR Code">
+            </div>
+            <p class="token-text" id="qr-token-display"></p>
+            <a id="qr-download" href="" download="employee_qr.png" class="btn btn-secondary mt-2">Download QR Code</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
